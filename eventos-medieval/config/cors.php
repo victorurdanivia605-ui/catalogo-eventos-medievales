@@ -2,7 +2,7 @@
 <?php
 
 return [
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'up'],
 
     'allowed_methods' => ['*'],
 
