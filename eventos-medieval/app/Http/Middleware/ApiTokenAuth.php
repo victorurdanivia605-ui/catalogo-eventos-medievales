@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Middleware;
+use App\Models\ApiToken; use Closure; use Illuminate\Http\Request; use Symfony\Component\HttpFoundation\Response;
+class ApiTokenAuth { public function handle(Request $request,Closure $next):Response { $plain= $request->bearerToken(); if(!$plain) return response()->json(['message'=>'Debes iniciar sesión.'],401); $token=ApiToken::with('user')->where('hash_token',hash('sha256',$plain))->first(); if(!$token || !$token->user) return response()->json(['message'=>'Sesión no válida.'],401); $token->forceFill(['ultimo_uso'=>now()])->save(); $request->setUserResolver(fn()=>$token->user); return $next($request); } }
